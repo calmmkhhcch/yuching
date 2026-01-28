@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陳郁青學姐 - 專題工具展示</title>
+    <title>陳郁青 - 專題工具展示 (SPSS數據前處理)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -57,6 +57,67 @@
             margin-top: 1rem;
             font-weight: 500;
             border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        /* 新增：SPSS關聯說明區域 */
+        .spss-connection {
+            background-color: #e8f4fd;
+            border-left: 5px solid #2196F3;
+            border-radius: 8px;
+            padding: 1.8rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.1);
+        }
+        .spss-connection h3 {
+            color: #0d47a1;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        .spss-connection h3 i {
+            margin-right: 12px;
+        }
+        .spss-connection p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .spss-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        .spss-table th {
+            background-color: #0d47a1;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        .spss-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        .spss-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .spss-table tr:hover {
+            background-color: #f1f7ff;
+        }
+        .csv-badge {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 0 5px;
         }
         .demo-notice {
             background-color: #fff3cd;
@@ -130,6 +191,17 @@
             font-size: 1rem;
             font-style: italic;
         }
+        /* 新增：工具输出標示 */
+        .tool-output {
+            background-color: #e7f3e7;
+            color: #2e7d32;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: inline-block;
+            font-weight: bold;
+        }
         .tool-card-body {
             padding: 1.5rem;
             flex-grow: 1;
@@ -196,6 +268,8 @@
             .header-content { flex-direction: column; text-align: center; }
             .profile-text h1 { font-size: 2.2rem; }
             .tools-container { grid-template-columns: 1fr; }
+            .spss-table { font-size: 0.9rem; }
+            .spss-table th, .spss-table td { padding: 0.7rem; }
             body { padding: 15px; }
         }
     </style>
@@ -206,7 +280,7 @@
             <div class="profile-text">
                 <h1>陳郁青 <span style="font-weight:300;"> | </span> R57091146</h1>
                 <h2>國立成功大學 交通管理科學系暨電信管理研究所</h2>
-                <p>專題工具整合展示頁面</p>
+                <p>航空數據處理工具集：為SPSS分析提供標準化輸入</p>
                 <span class="institute-badge">
                     <i class="fas fa-university"></i> NCKU TMS & TIM
                 </span>
@@ -214,14 +288,52 @@
         </div>
     </header>
 
+    <!-- 新增：核心說明區塊 -->
+    <section class="spss-connection">
+        <h3><i class="fas fa-project-diagram"></i> 工具定位：SPSS分析的「數據前處理專家」</h3>
+        <p><strong>核心價值</strong>：將原始、雜亂的航空排班數據（Excel/CSV），轉換為<strong>可直接導入SPSS進行高級統計分析</strong>的標準化、高質量數據集。</p>
+        <p><strong>可驗證性保證</strong>：每個工具的處理流程透明，您隨時可以上傳<strong>原始機務組Excel文件</strong>，驗證每一步的數據轉換邏輯，確保最終輸入SPSS的數據準確無誤。</p>
+        
+        <table class="spss-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">若直接用SPSS分析原始數據會遇到的問題</th>
+                    <th style="width: 35%;">我們的工具如何解決（自動化清洗）</th>
+                    <th style="width: 20%;">輸出結果</th>
+                    <th style="width: 20%;">對SPSS分析的價值</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>• 單元格含多人名，無法計次<br>• 混雜「簽、加、拖車」等備註<br>• 格式不一，需大量人工清理</td>
+                    <td><strong>【工具一】航班資料分析</strong><br>• 自動拆分「張三,李四」為獨立記錄<br>• 智能過濾非人名詞彙<br>• 標準化人員字段</td>
+                    <td><span class="csv-badge">CLEAN_CSV</span><br>「一人一行」的標準任務清單</td>
+                    <td>提供乾淨的<strong>分類變數</strong>，可直接用於<strong>次數分配、交叉分析</strong></td>
+                </tr>
+                <tr>
+                    <td>• 12個月檔案分散<br>• 日期格式混亂(2024/1/1, 20240101)<br>• 人工合併易出錯、難重複</td>
+                    <td><strong>【工具二】年度合併工具</strong><br>• 批量合併，嚴格按日期排序<br>• 統一日期格式為YYYY-MM-DD<br>• 自動移除完全重複的記錄</td>
+                    <td><span class="csv-badge">CLEAN_CSV</span><br>一份完整的年度數據總表</td>
+                    <td>獲得<strong>時間序列數據</strong>，可直接用於<strong>趨勢分析、迴歸模型</strong></td>
+                </tr>
+                <tr>
+                    <td>• 原始字段無法直接計算疲勞指標<br>• 需手動推算連續工作、休息間隔<br>• 易遺漏閏年、無效日期等異常</td>
+                    <td><strong>【工具三】疲勞風險分析系統</strong><br>• 基於《勞基法》自動計算<br>• 標記「連續工作>N天」、「休息<11hr」<br>• 校正無效日期，過濾非人名</td>
+                    <td><span class="csv-badge">ENHANCED_CSV</span><br>已含疲勞風險標記的增強數據</td>
+                    <td>直接獲得<strong>分析所需的自變數</strong>，可進行<strong>t檢定、變異數分析、邏輯迴歸</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
     <div class="demo-notice">
         <i class="fas fa-info-circle"></i>
-        本頁面為提供予戴佐敏教授審閱之專題工具演示，集中展示三項用於航班數據處理與地勤疲勞風險分析的實用工具。
+        重要提示：本頁面展示的工具專注於<strong>數據預處理與質量控制</strong>，確保輸入SPSS的數據可靠。所有工具均可現場上傳原始Excel驗證。
     </div>
 
     <section class="tools-intro">
-        <h2><i class="fas fa-tools"></i> 專題開發工具集</h2>
-        <p>以下工具專為處理航空運營數據、合併年度報表及分析地勤人員疲勞風險而設計，旨在提升數據處理效率與決策支持能力。</p>
+        <h2><i class="fas fa-tools"></i> 工具詳細說明</h2>
+        <p>點擊下方卡片了解每個工具如何從不同角度清洗數據，為SPSS生成標準輸入。</p>
     </section>
 
     <section class="tools-container">
@@ -229,37 +341,41 @@
         <div class="tool-card">
             <div class="tool-card-header">
                 <h3><i class="fas fa-chart-line"></i> 航班資料分析工具</h3>
-                <p class="tool-subtitle">Excel數據解析與可視化</p>
+                <p class="tool-subtitle">解決「數據結構混亂」問題</p>
+                <div class="tool-output">輸出：標準CSV，可直接導入SPSS</div>
             </div>
             <div class="tool-card-body">
-                <p>上傳原始Excel航班動態表，系統自動區分授權與非授權人員，並生成個人化的月度航班統計圖表，便於績效與工作量分析。</p>
+                <p><strong>核心任務</strong>：將機務組原始的「多值混雜」Excel班表，轉換為統計軟體可識別的標準格式。</p>
                 <ul class="tool-feature-list">
-                    <li>自動拆分多人欄位並過濾非人名詞彙</li>
-                    <li>互動式下拉選單查看個人統計圖</li>
-                    <li>一鍵下載整合所有人員的CSV檔案</li>
+                    <li><strong>SPSS數據準備</strong>：拆分多人字段，創建「人員」分類變數</li>
+                    <li><strong>數據清洗</strong>：過濾「簽、班、加、上、拖」等工作備註</li>
+                    <li><strong>可視化檢查</strong>：生成圖表輔助人工核對數據分布</li>
+                    <li><strong>輸出標準化</strong>：每行代表一個人員的一項任務記錄</li>
                 </ul>
             </div>
             <div class="tool-card-footer">
-                <a href="https://calmmkhhcch.github.io/fltanalysistool/" target="_blank" class="btn-visit">前往使用工具</a>
+                <a href="https://calmmkhhcch.github.io/fltanalysistool/" target="_blank" class="btn-visit">前往工具驗證流程</a>
             </div>
         </div>
 
         <!-- 工具 2 -->
         <div class="tool-card">
             <div class="tool-card-header">
-                <h3><i class="fas fa-file-export"></i> 航班資料年度合併工具</h3>
-                <p class="tool-subtitle">多檔案整合與資料清理</p>
+                <h3><i class="fas fa-file-export"></i> 年度合併工具</h3>
+                <p class="tool-subtitle">解決「數據分散不一致」問題</p>
+                <div class="tool-output">輸出：整合CSV，適用SPSS時間序列分析</div>
             </div>
             <div class="tool-card-body">
-                <p>將分散的月度CSV航班資料檔案進行智能合併，生成統一、整潔的年度總表，嚴格處理日期格式與重複數據，為年度報告奠定基礎。</p>
+                <p><strong>核心任務</strong>：整合全年分散數據，確保時間序列完整性，為SPSS中的長期趨勢分析奠定基礎。</p>
                 <ul class="tool-feature-list">
-                    <li>批量上傳12個月份檔案並自動排序</li>
-                    <li>自動移除重複資料並統一日期格式</li>
-                    <li>提供合併前預覽與資料摘要</li>
+                    <li><strong>批次處理</strong>：一鍵合併12個月檔案，免除手動錯誤</li>
+                    <li><strong>格式統一</strong>：強制統一日期格式，確保時間變數有效</li>
+                    <li><strong>數據完整性</strong>：按日期排序，檢查缺失月份</li>
+                    <li><strong>去重處理</strong>：自動移除重複記錄，保證每筆數據唯一</li>
                 </ul>
             </div>
             <div class="tool-card-footer">
-                <a href="https://calmmkhhcch.github.io/mergetool/" target="_blank" class="btn-visit">前往使用工具</a>
+                <a href="https://calmmkhhcch.github.io/mergetool/" target="_blank" class="btn-visit">前往工具驗證流程</a>
             </div>
         </div>
 
@@ -267,27 +383,29 @@
         <div class="tool-card">
             <div class="tool-card-header">
                 <h3><i class="fas fa-user-clock"></i> 疲勞風險分析系統 (FRAS)</h3>
-                <p class="tool-subtitle">合規性檢查與風險評估</p>
+                <p class="tool-subtitle">解決「原始數據無法直接計算指標」問題</p>
+                <div class="tool-output">輸出：增強CSV，已含疲勞標記變數</div>
             </div>
             <div class="tool-card-body">
-                <p>依據《勞動基準法》分析地勤人員排班數據，識別連續工作、快速回班、夜班比例等疲勞風險因子，生成合規性報告。</p>
+                <p><strong>核心任務</strong>：根據《勞基法》邏輯計算疲勞風險指標，直接生成SPSS分析所需的自變數字段。</p>
                 <ul class="tool-feature-list">
-                    <li>基於實際日曆天數計算連續工作</li>
-                    <li>識別休息間隔不足11小時的快速回班</li>
-                    <li>自動修正無效日期並過濾非人名數據</li>
+                    <li><strong>指標計算</strong>：自動計算「連續工作天數」、「休息間隔」</li>
+                    <li><strong>風險標記</strong>：標記「夜班」、「快速回班(<11h)」等高風險班次</li>
+                    <li><strong>數據校正</strong>：自動修正無效日期，處理閏年差異</li>
+                    <li><strong>SPSS就緒</strong>：輸出字段可直接用於假設檢定與模型建構</li>
                 </ul>
             </div>
             <div class="tool-card-footer">
-                <a href="https://calmmkhhcch.github.io/frastool/" target="_blank" class="btn-visit">前往使用工具</a>
+                <a href="https://calmmkhhcch.github.io/frastool/" target="_blank" class="btn-visit">前往工具驗證流程</a>
             </div>
         </div>
     </section>
 
     <footer>
         <p>© 2026 陳郁青 - 國立成功大學交通管理科學系暨電信管理研究所</p>
-        <p class="professor-dedication">本專題工具集承蒙 戴佐敏 教授指導，特此致謝。</p>
+        <p class="professor-dedication">本工具集旨在提升數據質量，確保後續SPSS統計分析的可靠性。承蒙 戴佐敏 教授指導，特此致謝。</p>
         <p style="margin-top:15px; font-size:0.85rem; color:#999;">
-            <i class="fas fa-desktop"></i> 本頁為響應式設計，適用於電腦、平板及手機瀏覽。
+            <i class="fas fa-lightbulb"></i> 演示建議：請準備一份原始機務組Excel文件，現場展示工具如何將其轉換為SPSS可讀的CSV。
         </p>
     </footer>
 </body>
