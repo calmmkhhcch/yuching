@@ -3,274 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陳郁青 - 專題工具展示 (SPSS數據前處理)</title>
+    <title>陳郁青 - 專題研究與分析工具整合展示</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
-        }
-        body {
-            background-color: #f8f9fa;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
+        body { background-color: #f8f9fa; color: #333; line-height: 1.6; padding: 20px; max-width: 1300px; margin: 0 auto; }
+        
+        /* 頁首 */
         header {
             background: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
-            color: white;
-            padding: 2.5rem 2rem;
-            border-radius: 12px;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            color: white; padding: 2.5rem 2rem; border-radius: 12px; margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
-        .header-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
+        .header-content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+        .profile-text h1 { font-size: 2.8rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .profile-text h2 { font-size: 1.4rem; font-weight: 400; opacity: 0.9; margin-bottom: 1rem; }
+        .profile-text .research-title {
+            font-size: 1.2rem; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;
+            border-left: 4px solid #FF9800; margin-top: 1rem;
         }
-        .profile-text h1 {
-            font-size: 2.8rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
+        
+        /* 核心價值定位區塊（重點修改） */
+        .value-proposition {
+            background: linear-gradient(to right, #e3f2fd, #f3e5f5);
+            border-radius: 12px; padding: 2.5rem; margin-bottom: 2.5rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08); border-left: 6px solid #9C27B0;
         }
-        .profile-text h2 {
-            font-size: 1.4rem;
-            font-weight: 400;
-            opacity: 0.9;
-            margin-bottom: 1rem;
+        .value-proposition h3 { color: #7b1fa2; font-size: 2rem; margin-bottom: 1.5rem; }
+        .value-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; margin-top: 1.5rem;
         }
-        .profile-text p {
-            font-size: 1.1rem;
-            margin-bottom: 0.3rem;
+        .value-card {
+            background: white; border-radius: 10px; padding: 1.5rem; text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s;
         }
-        .institute-badge {
-            display: inline-block;
-            background-color: rgba(255, 255, 255, 0.15);
-            padding: 8px 18px;
-            border-radius: 50px;
-            margin-top: 1rem;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+        .value-card:hover { transform: translateY(-5px); }
+        .value-icon { font-size: 2.5rem; color: #7b1fa2; margin-bottom: 1rem; }
+        .value-card h4 { color: #4527a0; margin-bottom: 0.8rem; }
+        
+        /* 研究方法概覽 */
+        .methodology-overview {
+            background: white; border-radius: 12px; padding: 2.5rem; margin-bottom: 2.5rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08); border-top: 6px solid #2196F3;
         }
-        /* 新增：SPSS關聯說明區域 */
-        .spss-connection {
-            background-color: #e8f4fd;
-            border-left: 5px solid #2196F3;
-            border-radius: 8px;
-            padding: 1.8rem;
-            margin: 2.5rem 0;
-            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.1);
+        .methodology-overview h3 { color: #0d47a1; font-size: 2rem; margin-bottom: 1.5rem; }
+        .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem; }
+        .method-card { background: #f5f9ff; border-radius: 10px; padding: 1.8rem; border-left: 5px solid #42a5f5; }
+        .method-card h4 { color: #1565c0; margin-bottom: 1rem; font-size: 1.4rem; }
+        .method-card.qualitative { border-left-color: #ab47bc; background: #f9f5ff; }
+        .method-card.qualitative h4 { color: #7b1fa2; }
+        
+        /* 研究流程圖 */
+        .research-workflow {
+            background: white; border-radius: 12px; padding: 2.5rem; margin-bottom: 2.5rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08); border-top: 6px solid #4CAF50;
         }
-        .spss-connection h3 {
-            color: #0d47a1;
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-            display: flex;
-            align-items: center;
+        .workflow-container {
+            display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem;
+            margin-top: 1.5rem; padding: 1.5rem; background: #f9f9f9; border-radius: 10px;
         }
-        .spss-connection h3 i {
-            margin-right: 12px;
+        .workflow-step {
+            background: white; border-radius: 8px; padding: 1.2rem; width: 150px; text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1); border: 2px solid #e0e0e0; position: relative;
         }
-        .spss-connection p {
-            margin-bottom: 1.2rem;
-            font-size: 1.1rem;
-            color: #333;
+        .workflow-step.active { border-color: #4CAF50; background: #e8f5e8; }
+        .workflow-step .step-icon { font-size: 2rem; color: #555; margin-bottom: 0.5rem; }
+        .workflow-step.active .step-icon { color: #2e7d32; }
+        .workflow-arrow { font-size: 1.5rem; color: #999; }
+        .tool-highlight {
+            background: #fff3cd; border: 2px dashed #ffb300; border-radius: 8px; padding: 1.5rem;
+            margin-top: 1.5rem; font-weight: bold; color: #856404;
         }
-        .spss-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1.5rem;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        .spss-table th {
-            background-color: #0d47a1;
-            color: white;
-            padding: 1rem;
-            text-align: left;
-            font-weight: 600;
-        }
-        .spss-table td {
-            padding: 1rem;
-            border-bottom: 1px solid #eee;
-            vertical-align: top;
-        }
-        .spss-table tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        .spss-table tr:hover {
-            background-color: #f1f7ff;
-        }
-        .csv-badge {
-            display: inline-block;
-            background-color: #4CAF50;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            margin: 0 5px;
-        }
-        .demo-notice {
-            background-color: #fff3cd;
-            color: #856404;
-            padding: 1.2rem;
-            border-radius: 8px;
-            border-left: 5px solid #ffc107;
-            margin: 2rem 0;
-            font-weight: 500;
-        }
-        .demo-notice i {
-            margin-right: 10px;
-            font-size: 1.2rem;
-        }
-        .tools-intro {
-            text-align: center;
-            margin: 3rem 0 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 2px solid #eaeaea;
-        }
-        .tools-intro h2 {
-            font-size: 2.2rem;
-            color: #1a237e;
-            margin-bottom: 1rem;
-        }
-        .tools-intro p {
-            font-size: 1.2rem;
-            color: #555;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .tools-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 25px;
-            margin-bottom: 3rem;
-        }
+        
+        /* 工具卡片區 */
+        .tools-intro { text-align: center; margin: 3rem 0 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #eaeaea; }
+        .tools-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; margin-bottom: 3rem; }
         .tool-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-top: 4px solid #1a237e;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
+            background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s; border-top: 4px solid #1a237e; display: flex; flex-direction: column; height: 100%;
         }
-        .tool-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
-        }
-        .tool-card-header {
-            background-color: #f5f7ff;
-            padding: 1.5rem;
-            border-bottom: 1px solid #eef2ff;
-        }
-        .tool-card-header h3 {
-            color: #1a237e;
-            font-size: 1.6rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-        }
-        .tool-card-header h3 i {
-            margin-right: 12px;
-            font-size: 1.4rem;
-        }
-        .tool-card-header .tool-subtitle {
-            color: #666;
-            font-size: 1rem;
-            font-style: italic;
-        }
-        /* 新增：工具输出標示 */
-        .tool-output {
-            background-color: #e7f3e7;
-            color: #2e7d32;
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            display: inline-block;
-            font-weight: bold;
-        }
-        .tool-card-body {
-            padding: 1.5rem;
-            flex-grow: 1;
-        }
-        .tool-card-body p {
-            margin-bottom: 1.2rem;
-            color: #444;
-            font-size: 1.05rem;
-        }
-        .tool-feature-list {
-            list-style: none;
-            margin-top: 1.2rem;
-        }
-        .tool-feature-list li {
-            padding: 8px 0;
-            border-bottom: 1px dashed #eee;
-            display: flex;
-            align-items: center;
-        }
-        .tool-feature-list li:before {
-            content: '✓';
-            color: #4CAF50;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-        .tool-card-footer {
-            padding: 1.2rem 1.5rem;
-            background-color: #f9f9f9;
-            text-align: center;
-            border-top: 1px solid #eee;
-        }
-        .btn-visit {
-            display: inline-block;
-            background: linear-gradient(to right, #1a237e, #311b92);
-            color: white;
-            padding: 12px 30px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-        }
-        .btn-visit:hover {
-            background: linear-gradient(to right, #283593, #4527a0);
-            box-shadow: 0 5px 15px rgba(41, 98, 255, 0.3);
-        }
-        footer {
-            text-align: center;
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid #ddd;
-            color: #777;
-            font-size: 0.95rem;
-        }
-        .professor-dedication {
-            font-style: italic;
-            color: #555;
-            margin-top: 5px;
-        }
+        .tool-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+        .tool-card-header { background-color: #f5f7ff; padding: 1.5rem; border-bottom: 1px solid #eef2ff; }
+        .tool-card-header h3 { color: #1a237e; font-size: 1.6rem; margin-bottom: 0.8rem; }
+        .tool-output { background-color: #e7f3e7; color: #2e7d32; padding: 8px 12px; border-radius: 4px; font-size: 0.9rem; margin-top: 10px; display: inline-block; font-weight: bold; }
+        .tool-card-body { padding: 1.5rem; flex-grow: 1; }
+        .tool-feature-list { list-style: none; margin-top: 1.2rem; }
+        .tool-feature-list li { padding: 8px 0; border-bottom: 1px dashed #eee; display: flex; align-items: center; }
+        .tool-feature-list li:before { content: '✓'; color: #4CAF50; font-weight: bold; margin-right: 10px; }
+        .tool-card-footer { padding: 1.2rem 1.5rem; background-color: #f9f9f9; text-align: center; border-top: 1px solid #eee; }
+        .btn-visit { display: inline-block; background: linear-gradient(to right, #1a237e, #311b92); color: white; padding: 12px 30px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.3s; width: 100%; }
+        .btn-visit:hover { background: linear-gradient(to right, #283593, #4527a0); }
+        
+        footer { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ddd; color: #777; }
+        
         @media (max-width: 768px) {
-            .header-content { flex-direction: column; text-align: center; }
+            .header-content, .workflow-container { flex-direction: column; }
+            .workflow-arrow { transform: rotate(90deg); }
             .profile-text h1 { font-size: 2.2rem; }
-            .tools-container { grid-template-columns: 1fr; }
-            .spss-table { font-size: 0.9rem; }
-            .spss-table th, .spss-table td { padding: 0.7rem; }
-            body { padding: 15px; }
+            .tools-container, .value-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -280,132 +110,162 @@
             <div class="profile-text">
                 <h1>陳郁青 <span style="font-weight:300;"> | </span> R57091146</h1>
                 <h2>國立成功大學 交通管理科學系暨電信管理研究所</h2>
-                <p>航空數據處理工具集：為SPSS分析提供標準化輸入</p>
-                <span class="institute-badge">
-                    <i class="fas fa-university"></i> NCKU TMS & TIM
-                </span>
+                <p>碩士專題研究：C公司高雄停機線維修人員疲勞風險與維修績效之關聯性研究</p>
+                <div class="research-title">
+                    <i class="fas fa-search"></i> <strong>核心方法</strong>：混合研究法 — 以客製化網頁工具實現深度量化分析，並以專家訪談驗證
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- 新增：核心說明區塊 -->
-    <section class="spss-connection">
-        <h3><i class="fas fa-project-diagram"></i> 工具定位：SPSS分析的「數據前處理專家」</h3>
-        <p><strong>核心價值</strong>：將原始、雜亂的航空排班數據（Excel/CSV），轉換為<strong>可直接導入SPSS進行高級統計分析</strong>的標準化、高質量數據集。</p>
-        <p><strong>可驗證性保證</strong>：每個工具的處理流程透明，您隨時可以上傳<strong>原始機務組Excel文件</strong>，驗證每一步的數據轉換邏輯，確保最終輸入SPSS的數據準確無誤。</p>
+    <!-- 新增：核心價值定位區塊（重點修改部分） -->
+    <section class="value-proposition">
+        <h3><i class="fas fa-bullseye"></i> 為何選擇專用工具而非SPSS？</h3>
+        <p>通用統計軟體（如SPSS）在處理航空排班此類<b>高度非結構化、需領域知識解析</b>的數據時面臨局限。本研究開發的專用工具，從源頭解決了這一問題。</p>
         
-        <table class="spss-table">
-            <thead>
-                <tr>
-                    <th style="width: 25%;">若直接用SPSS分析原始數據會遇到的問題</th>
-                    <th style="width: 35%;">我們的工具如何解決（自動化清洗）</th>
-                    <th style="width: 20%;">輸出結果</th>
-                    <th style="width: 20%;">對SPSS分析的價值</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>• 單元格含多人名，無法計次<br>• 混雜「簽、加、拖車」等備註<br>• 格式不一，需大量人工清理</td>
-                    <td><strong>【工具一】航班資料分析</strong><br>• 自動拆分「張三,李四」為獨立記錄<br>• 智能過濾非人名詞彙<br>• 標準化人員字段</td>
-                    <td><span class="csv-badge">CLEAN_CSV</span><br>「一人一行」的標準任務清單</td>
-                    <td>提供乾淨的<strong>分類變數</strong>，可直接用於<strong>次數分配、交叉分析</strong></td>
-                </tr>
-                <tr>
-                    <td>• 12個月檔案分散<br>• 日期格式混亂(2024/1/1, 20240101)<br>• 人工合併易出錯、難重複</td>
-                    <td><strong>【工具二】年度合併工具</strong><br>• 批量合併，嚴格按日期排序<br>• 統一日期格式為YYYY-MM-DD<br>• 自動移除完全重複的記錄</td>
-                    <td><span class="csv-badge">CLEAN_CSV</span><br>一份完整的年度數據總表</td>
-                    <td>獲得<strong>時間序列數據</strong>，可直接用於<strong>趨勢分析、迴歸模型</strong></td>
-                </tr>
-                <tr>
-                    <td>• 原始字段無法直接計算疲勞指標<br>• 需手動推算連續工作、休息間隔<br>• 易遺漏閏年、無效日期等異常</td>
-                    <td><strong>【工具三】疲勞風險分析系統</strong><br>• 基於《勞基法》自動計算<br>• 標記「連續工作>N天」、「休息<11hr」<br>• 校正無效日期，過濾非人名</td>
-                    <td><span class="csv-badge">ENHANCED_CSV</span><br>已含疲勞風險標記的增強數據</td>
-                    <td>直接獲得<strong>分析所需的自變數</strong>，可進行<strong>t檢定、變異數分析、邏輯迴歸</strong></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-robot"></i></div>
+                <h4>自動化解析非結構化數據</h4>
+                <p>直接讀取原始排班表，<b>自動拆分多人欄位、過濾工作備註</b>，解決了SPSS分析前最耗時且易錯的人工編碼問題。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-user-cog"></i></div>
+                <h4>內建領域規則計算核心指標</h4>
+                <p>工具內嵌《勞基法》工時規範與航空疲勞風險模型，<b>直接計算「快速回班」、「連續夜班」等關鍵指標</b>，無需在SPSS中繁瑣編寫語法。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h4>產出即為可解釋的分析結果</h4>
+                <p>工具輸出的並非原始數據，而是<b>已標記風險的班型清單與直觀圖表</b>，可直接用於訪談提問與決策建議，效率遠高於SPSS的統計報表。</p>
+            </div>
+        </div>
     </section>
 
-    <div class="demo-notice">
-        <i class="fas fa-info-circle"></i>
-        重要提示：本頁面展示的工具專注於<strong>數據預處理與質量控制</strong>，確保輸入SPSS的數據可靠。所有工具均可現場上傳原始Excel驗證。
-    </div>
+    <!-- 研究方法概覽 -->
+    <section class="methodology-overview">
+        <h3><i class="fas fa-book-open"></i> 研究方法論概述</h3>
+        <p>本研究採用「混合研究法」，遵循「工具分析先行，專家訪談驗證」之邏輯，確保發現兼具客觀性與實務深度。</p>
+        
+        <div class="method-grid">
+            <div class="method-card">
+                <h4><i class="fas fa-tools"></i> 量化分析：專用網頁工具</h4>
+                <p><strong>資料來源</strong>：C公司高雄停機線近兩年每日排班表。</p>
+                <p><strong>分析方式</strong>：使用下方三項<b>客製化網頁工具</b>，進行自動化數據清洗、結構化轉換與疲勞風險指標計算。</p>
+                <p><strong>相對SPSS的優勢</strong>：<span style="color: #d32f2f; font-weight: bold;">直接從原始資料產出分析結果</span>，省去SPSS所需的多步驟前處理與語法編寫，且過程完全透明、可重複驗證。</p>
+            </div>
+            <div class="method-card qualitative">
+                <h4><i class="fas fa-comments"></i> 質性分析：專家訪談</h4>
+                <p><strong>訪談對象</strong>：具5年以上經驗之資深機務、基層主管、排班規劃人員（6-8人）。</p>
+                <p><strong>與工具的連結</strong>：訪談大綱將直接以<b>工具產出的「高風險班型圖表」</b>作為討論起點，探討數據背後的制度成因與現場經驗，實現三角驗證。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研究流程圖 -->
+    <section class="research-workflow">
+        <h3><i class="fas fa-project-diagram"></i> 研究流程與工具的核心角色</h3>
+        <p>下方流程圖展示本研究四大階段。其中<b>「階段二」的完整量化分析工作</b>，均由本頁面之三項客製化工具高效完成。</p>
+        
+        <div class="workflow-container">
+            <div class="workflow-step">
+                <div class="step-icon"><i class="fas fa-book"></i></div>
+                <div><strong>階段一</strong><br>文獻探討</div>
+            </div>
+            <div class="workflow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="workflow-step active">
+                <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                <div><strong>階段二</strong><br>工具量化分析</div>
+            </div>
+            <div class="workflow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="workflow-step">
+                <div class="step-icon"><i class="fas fa-microphone-alt"></i></div>
+                <div><strong>階段三</strong><br>專家訪談</div>
+            </div>
+            <div class="workflow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="workflow-step">
+                <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+                <div><strong>階段四</strong><br>綜合分析</div>
+            </div>
+        </div>
+        
+        <div class="tool-highlight">
+            <i class="fas fa-crown"></i> <strong>工具的不可替代性</strong>：本研究的量化分析階段<b>完全由以下工具驅動</b>。它們不僅完成了數據處理，更執行了核心的疲勞風險計算與模式識別，其產出是後續質性研究的基石。
+        </div>
+    </section>
 
     <section class="tools-intro">
-        <h2><i class="fas fa-tools"></i> 工具詳細說明</h2>
-        <p>點擊下方卡片了解每個工具如何從不同角度清洗數據，為SPSS生成標準輸入。</p>
+        <h2><i class="fas fa-tools"></i> 三項核心分析工具</h2>
+        <p>以下工具構成一個完整分析流水線，專門解決航空排班數據從清洗、整合到風險評估的全流程問題。</p>
     </section>
 
     <section class="tools-container">
-        <!-- 工具 1 -->
+        <!-- 工具 1：航班資料分析 -->
         <div class="tool-card">
             <div class="tool-card-header">
                 <h3><i class="fas fa-chart-line"></i> 航班資料分析工具</h3>
-                <p class="tool-subtitle">解決「數據結構混亂」問題</p>
-                <div class="tool-output">輸出：標準CSV，可直接導入SPSS</div>
+                <p class="tool-subtitle">原始數據解析與人員結構分析</p>
+                <div class="tool-output">產出：清洗後結構化數據 & 人員負荷圖表</div>
             </div>
             <div class="tool-card-body">
-                <p><strong>核心任務</strong>：將機務組原始的「多值混雜」Excel班表，轉換為統計軟體可識別的標準格式。</p>
+                <p><strong>對應研究任務</strong>：實現「3.3.1 — 出勤人員結構分析」與初步工作負荷評估。</p>
                 <ul class="tool-feature-list">
-                    <li><strong>SPSS數據準備</strong>：拆分多人字段，創建「人員」分類變數</li>
-                    <li><strong>數據清洗</strong>：過濾「簽、班、加、上、拖」等工作備註</li>
-                    <li><strong>可視化檢查</strong>：生成圖表輔助人工核對數據分布</li>
-                    <li><strong>輸出標準化</strong>：每行代表一個人員的一項任務記錄</li>
+                    <li><b>智能清洗</b>：自動拆分多人欄位、過濾非人名詞彙，解決原始資料雜亂問題。</li>
+                    <li><b>自動分類</b>：區分授權與非授權人員，建立分析維度。</li>
+                    <li><b>視覺化輸出</b>：生成每人每月航班統計圖，直觀呈現負荷分布。</li>
                 </ul>
             </div>
             <div class="tool-card-footer">
-                <a href="https://calmmkhhcch.github.io/fltanalysistool/" target="_blank" class="btn-visit">前往工具驗證流程</a>
+                <a href="https://calmmkhhcch.github.io/fltanalysistool/" target="_blank" class="btn-visit">前往使用工具 1</a>
             </div>
         </div>
 
-        <!-- 工具 2 -->
+        <!-- 工具 2：年度合併工具 -->
         <div class="tool-card">
             <div class="tool-card-header">
-                <h3><i class="fas fa-file-export"></i> 年度合併工具</h3>
-                <p class="tool-subtitle">解決「數據分散不一致」問題</p>
-                <div class="tool-output">輸出：整合CSV，適用SPSS時間序列分析</div>
+                <h3><i class="fas fa-file-export"></i> 航班資料年度合併工具</h3>
+                <p class="tool-subtitle">長期趨勢數據整合</p>
+                <div class="tool-output">產出：標準化年度總表 CSV</div>
             </div>
             <div class="tool-card-body">
-                <p><strong>核心任務</strong>：整合全年分散數據，確保時間序列完整性，為SPSS中的長期趨勢分析奠定基礎。</p>
+                <p><strong>對應研究任務</strong>：為跨年度、季節性的疲勞趨勢比較提供基礎數據集。</p>
                 <ul class="tool-feature-list">
-                    <li><strong>批次處理</strong>：一鍵合併12個月檔案，免除手動錯誤</li>
-                    <li><strong>格式統一</strong>：強制統一日期格式，確保時間變數有效</li>
-                    <li><strong>數據完整性</strong>：按日期排序，檢查缺失月份</li>
-                    <li><strong>去重處理</strong>：自動移除重複記錄，保證每筆數據唯一</li>
+                    <li><b>一鍵合併</b>：將12個月份檔案智能合併為單一年度檔案。</li>
+                    <li><b>嚴格標準化</b>：統一日期格式、排序並移除重複記錄，確保數據一致性。</li>
+                    <li><b>奠定分析基礎</b>：產出乾淨的長期數據，是進行任何縱向分析的前提。</li>
                 </ul>
             </div>
             <div class="tool-card-footer">
-                <a href="https://calmmkhhcch.github.io/mergetool/" target="_blank" class="btn-visit">前往工具驗證流程</a>
+                <a href="https://calmmkhhcch.github.io/mergetool/" target="_blank" class="btn-visit">前往使用工具 2</a>
             </div>
         </div>
 
-        <!-- 工具 3 -->
+        <!-- 工具 3：疲勞風險分析系統 -->
         <div class="tool-card">
             <div class="tool-card-header">
                 <h3><i class="fas fa-user-clock"></i> 疲勞風險分析系統 (FRAS)</h3>
-                <p class="tool-subtitle">解決「原始數據無法直接計算指標」問題</p>
-                <div class="tool-output">輸出：增強CSV，已含疲勞標記變數</div>
+                <p class="tool-subtitle">核心疲勞指標計算與風險標記</p>
+                <div class="tool-output">產出：已標記風險班型與統計報告</div>
             </div>
             <div class="tool-card-body">
-                <p><strong>核心任務</strong>：根據《勞基法》邏輯計算疲勞風險指標，直接生成SPSS分析所需的自變數字段。</p>
+                <p><strong>對應研究任務</strong>：核心量化分析，直接產出「3.3.1 — 工時與班次分析」結果。</p>
                 <ul class="tool-feature-list">
-                    <li><strong>指標計算</strong>：自動計算「連續工作天數」、「休息間隔」</li>
-                    <li><strong>風險標記</strong>：標記「夜班」、「快速回班(<11h)」等高風險班次</li>
-                    <li><strong>數據校正</strong>：自動修正無效日期，處理閏年差異</li>
-                    <li><strong>SPSS就緒</strong>：輸出字段可直接用於假設檢定與模型建構</li>
+                    <li><b>合規性計算</b>：依據《勞基法》自動計算連續工作天數、休息間隔。</li>
+                    <li><b>風險識別</b>：標記「夜班」、「快速回班(&lt;11h)」等高風險班型。</li>
+                    <li><b>直接產出洞見</b>：輸出風險人員與班型清單，直接回答研究問題，無需二次統計分析。</li>
                 </ul>
             </div>
             <div class="tool-card-footer">
-                <a href="https://calmmkhhcch.github.io/frastool/" target="_blank" class="btn-visit">前往工具驗證流程</a>
+                <a href="https://calmmkhhcch.github.io/frastool/" target="_blank" class="btn-visit">前往使用工具 3</a>
             </div>
         </div>
     </section>
 
     <footer>
         <p>© 2026 陳郁青 - 國立成功大學交通管理科學系暨電信管理研究所</p>
-        <p class="professor-dedication">本工具集旨在提升數據質量，確保後續SPSS統計分析的可靠性。承蒙 戴佐敏 教授指導，特此致謝。</p>
+        <p class="professor-dedication">本研究方法與客製化分析工具集承蒙 戴佐敏 教授指導，特此致謝。</p>
         <p style="margin-top:15px; font-size:0.85rem; color:#999;">
-            <i class="fas fa-lightbulb"></i> 演示建議：請準備一份原始機務組Excel文件，現場展示工具如何將其轉換為SPSS可讀的CSV。
+            <i class="fas fa-lightbulb"></i> 展示重點：本研究的創新在於使用<b>專用工具鏈</b>直接完成領域特定的深度分析，提升了研究的效率、透明度與實務關聯性。
         </p>
     </footer>
 </body>
