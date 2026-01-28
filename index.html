@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳郁青學姐 - 專題工具展示</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .profile-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .profile-text h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        .profile-text p {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        .institute-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .demo-notice {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 5px solid #ffc107;
+            margin: 2rem 0;
+            font-weight: 500;
+        }
+        .demo-notice i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .tools-intro {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #eaeaea;
+        }
+        .tools-intro h2 {
+            font-size: 2.2rem;
+            color: #1a237e;
+            margin-bottom: 1rem;
+        }
+        .tools-intro p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #1a237e;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        .tool-card-header {
+            background-color: #f5f7ff;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eef2ff;
+        }
+        .tool-card-header h3 {
+            color: #1a237e;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        .tool-card-header h3 i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+        }
+        .tool-card-header .tool-subtitle {
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+        }
+        .tool-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        .tool-card-body p {
+            margin-bottom: 1.2rem;
+            color: #444;
+            font-size: 1.05rem;
+        }
+        .tool-feature-list {
+            list-style: none;
+            margin-top: 1.2rem;
+        }
+        .tool-feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+        .tool-feature-list li:before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .tool-card-footer {
+            padding: 1.2rem 1.5rem;
+            background-color: #f9f9f9;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        .btn-visit {
+            display: inline-block;
+            background: linear-gradient(to right, #1a237e, #311b92);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-visit:hover {
+            background: linear-gradient(to right, #283593, #4527a0);
+            box-shadow: 0 5px 15px rgba(41, 98, 255, 0.3);
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 0.95rem;
+        }
+        .professor-dedication {
+            font-style: italic;
+            color: #555;
+            margin-top: 5px;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; }
+            .profile-text h1 { font-size: 2.2rem; }
+            .tools-container { grid-template-columns: 1fr; }
+            body { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="profile-text">
+                <h1>陳郁青 <span style="font-weight:300;"> | </span> R57091146</h1>
+                <h2>國立成功大學 交通管理科學系暨電信管理研究所</h2>
+                <p>專題工具整合展示頁面</p>
+                <span class="institute-badge">
+                    <i class="fas fa-university"></i> NCKU TMS & TIM
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="demo-notice">
+        <i class="fas fa-info-circle"></i>
+        本頁面為提供予戴佐敏教授審閱之專題工具演示，集中展示三項用於航班數據處理與地勤疲勞風險分析的實用工具。
+    </div>
+
+    <section class="tools-intro">
+        <h2><i class="fas fa-tools"></i> 專題開發工具集</h2>
+        <p>以下工具專為處理航空運營數據、合併年度報表及分析地勤人員疲勞風險而設計，旨在提升數據處理效率與決策支持能力。</p>
+    </section>
+
+    <section class="tools-container">
+        <!-- 工具 1 -->
+        <div class="tool-card">
+            <div class="tool-card-header">
+                <h3><i class="fas fa-chart-line"></i> 航班資料分析工具</h3>
+                <p class="tool-subtitle">Excel數據解析與可視化</p>
+            </div>
+            <div class="tool-card-body">
+                <p>上傳原始Excel航班動態表，系統自動區分授權與非授權人員，並生成個人化的月度航班統計圖表，便於績效與工作量分析。</p>
+                <ul class="tool-feature-list">
+                    <li>自動拆分多人欄位並過濾非人名詞彙</li>
+                    <li>互動式下拉選單查看個人統計圖</li>
+                    <li>一鍵下載整合所有人員的CSV檔案</li>
+                </ul>
+            </div>
+            <div class="tool-card-footer">
+                <a href="https://calmmkhhcch.github.io/fltanalysistool/" target="_blank" class="btn-visit">前往使用工具</a>
+            </div>
+        </div>
+
+        <!-- 工具 2 -->
+        <div class="tool-card">
+            <div class="tool-card-header">
+                <h3><i class="fas fa-file-export"></i> 航班資料年度合併工具</h3>
+                <p class="tool-subtitle">多檔案整合與資料清理</p>
+            </div>
+            <div class="tool-card-body">
+                <p>將分散的月度CSV航班資料檔案進行智能合併，生成統一、整潔的年度總表，嚴格處理日期格式與重複數據，為年度報告奠定基礎。</p>
+                <ul class="tool-feature-list">
+                    <li>批量上傳12個月份檔案並自動排序</li>
+                    <li>自動移除重複資料並統一日期格式</li>
+                    <li>提供合併前預覽與資料摘要</li>
+                </ul>
+            </div>
+            <div class="tool-card-footer">
+                <a href="https://calmmkhhcch.github.io/mergetool/" target="_blank" class="btn-visit">前往使用工具</a>
+            </div>
+        </div>
+
+        <!-- 工具 3 -->
+        <div class="tool-card">
+            <div class="tool-card-header">
+                <h3><i class="fas fa-user-clock"></i> 疲勞風險分析系統 (FRAS)</h3>
+                <p class="tool-subtitle">合規性檢查與風險評估</p>
+            </div>
+            <div class="tool-card-body">
+                <p>依據《勞動基準法》分析地勤人員排班數據，識別連續工作、快速回班、夜班比例等疲勞風險因子，生成合規性報告。</p>
+                <ul class="tool-feature-list">
+                    <li>基於實際日曆天數計算連續工作</li>
+                    <li>識別休息間隔不足11小時的快速回班</li>
+                    <li>自動修正無效日期並過濾非人名數據</li>
+                </ul>
+            </div>
+            <div class="tool-card-footer">
+                <a href="https://calmmkhhcch.github.io/frastool/" target="_blank" class="btn-visit">前往使用工具</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 陳郁青 - 國立成功大學交通管理科學系暨電信管理研究所</p>
+        <p class="professor-dedication">本專題工具集承蒙 戴佐敏 教授指導，特此致謝。</p>
+        <p style="margin-top:15px; font-size:0.85rem; color:#999;">
+            <i class="fas fa-desktop"></i> 本頁為響應式設計，適用於電腦、平板及手機瀏覽。
+        </p>
+    </footer>
+</body>
+</html>
